@@ -5,23 +5,124 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Page not found | Behnam Pourjanali</title>
-    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
     <style>
-        :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c0d0f; color: #e5e7eb; }
-        body { min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; }
-        main { max-width: 34rem; padding: 2rem; }
-        h1 { font-size: 2rem; margin: 0 0 1rem; }
-        p { color: #9ca3af; line-height: 1.7; }
-        a { display: inline-block; margin-top: 1rem; border-radius: .75rem; background: #007aff; color: #fff; padding: .75rem 1.25rem; text-decoration: none; }
-        a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+        :root {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-muted: #f7f9fb;
+            --border: #c8d2de;
+            --divider: #e3e9f0;
+            --text: #151b24;
+            --text-secondary: #4a5666;
+            --text-muted: #62707f;
+            --brand: #1d6fd6;
+            --brand-hover: #155bb0;
+            --button-bg: #1d6fd6;
+            --button-bg-hover: #155bb0;
+            --button-fg: #ffffff;
+            --focus: #1d6fd6;
+            --radius-lg: 18px;
+            --radius: 12px;
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e141b;
+                --surface: #1b232c;
+                --surface-muted: #161d26;
+                --border: #36434f;
+                --divider: #2a343d;
+                --text: #e9eef4;
+                --text-secondary: #aeb9c6;
+                --text-muted: #8a98a7;
+                --brand: #5b9dff;
+                --brand-hover: #7db4ff;
+                --button-bg: #2f6fe0;
+                --button-bg-hover: #3f7ef0;
+                --focus: #7db4ff;
+                color-scheme: dark;
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            padding: 2rem;
+        }
+
+        main {
+            width: 100%;
+            max-width: 34rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .mark {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1.5rem;
+            border-radius: 16px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 1rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        a.btn {
+            display: inline-block;
+            margin-top: 1.75rem;
+            border-radius: var(--radius);
+            background: var(--button-bg);
+            color: var(--button-fg);
+            padding: 0.75rem 1.4rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        a.btn:hover { background: var(--button-bg-hover); }
+
+        :focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>
     <main>
-        <p aria-hidden="true" style="font-size:3rem;margin:0">⌕</p>
+        <img class="mark" src="assets/logo-mark.svg" width="72" height="72" alt="Behnam Pourjanali">
         <h1>Page not found</h1>
         <p>The requested page does not exist. Return to Behnam Pourjanali’s personal site.</p>
-        <a href="/">Back to the homepage</a>
+        <a class="btn" href="/">Back to the homepage</a>
     </main>
 </body>
 </html>

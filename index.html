@@ -3,16 +3,23 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Behnam Pourjanali | Network & Security Researcher</title>
     <meta name="description" content="Personal site of Behnam Pourjanali, a Network & Security Researcher and Software Engineer sharing open-source SDKs, API documentation, and software projects.">
     <meta name="author" content="Behnam Pourjanali">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://pourjanali.ir/">
-    <link rel="icon" type="image/png" href="images/logo.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/logo.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/logo.png">
+
+    <!-- Favicon system: SVG first (theme-aware, scalable), then PNG fallbacks -->
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta property="og:site_name" content="Behnam Pourjanali">
@@ -21,18 +28,19 @@
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://pourjanali.ir/">
     <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="https://pourjanali.ir/images/logo.png">
-    <meta property="og:image:alt" content="Behnam Pourjanali">
+    <meta property="og:image" content="https://pourjanali.ir/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Behnam Pourjanali — Network & Security Researcher and Software Engineer">
     <meta property="profile:first_name" content="Behnam">
     <meta property="profile:last_name" content="Pourjanali">
     <meta property="profile:username" content="pourjanali">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Behnam Pourjanali | Network & Security Researcher">
     <meta name="twitter:description" content="Personal site of Behnam Pourjanali, a Network & Security Researcher and Software Engineer.">
-    <meta name="twitter:image" content="https://pourjanali.ir/images/logo.png">
-    <meta name="twitter:image:alt" content="Behnam Pourjanali">
-    <meta name="theme-color" content="#007aff">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="twitter:image" content="https://pourjanali.ir/assets/og-image.png">
+    <meta name="twitter:image:alt" content="Behnam Pourjanali — Network & Security Researcher and Software Engineer">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script type="application/ld+json">
     [
         {
@@ -42,7 +50,7 @@
             "name": "Behnam Pourjanali",
             "url": "https://pourjanali.ir/",
             "jobTitle": "Network & Security Researcher and Software Engineer",
-            "image": "https://pourjanali.ir/images/logo.png",
+            "image": "https://pourjanali.ir/assets/og-image.png",
             "sameAs": [
                 "https://github.com/pourjanali",
                 "https://www.linkedin.com/in/behnam-pourjanali/"
@@ -72,7 +80,122 @@
     ]
     </script>
     <style>
-        /* RESET */
+        /* ===================================================================
+           DESIGN TOKENS — centralized semantic system
+           Light theme is the default; .dark-mode overrides on <body>.
+           Both themes share the same brand identity (same hues, tuned
+           lightness for contrast). No hardcoded colors in components.
+           =================================================================== */
+        :root {
+            /* Surfaces & backgrounds */
+            --bg: #f4f6f9;
+            --bg-secondary: #eef1f6;
+            --surface: #ffffff;
+            --surface-elevated: #ffffff;
+            --surface-muted: #f7f9fb;
+            --card: #ffffff;
+
+            /* Lines */
+            --border: #c8d2de;
+            --divider: #e3e9f0;
+
+            /* Text */
+            --text: #151b24;
+            --text-secondary: #4a5666;
+            --text-muted: #62707f;
+
+            /* Brand & accents */
+            --brand: #1d6fd6;
+            --brand-hover: #155bb0;
+            --brand-solid: #1d6fd6;
+            --accent: #0d9488;
+
+            /* Interactive */
+            --link: #1d6fd6;
+            --link-hover: #155bb0;
+            --button-bg: #1d6fd6;
+            --button-bg-hover: #155bb0;
+            --button-fg: #ffffff;
+            --focus: #1d6fd6;
+            --focus-ring: rgba(29, 111, 214, 0.40);
+
+            /* Status */
+            --success: #15803d;
+            --warning: #b45309;
+            --error: #b91c1c;
+
+            /* Elevation */
+            --shadow-sm: 0 1px 2px rgba(15, 23, 30, 0.06), 0 1px 3px rgba(15, 23, 30, 0.08);
+            --shadow-md: 0 4px 12px rgba(15, 23, 30, 0.08), 0 2px 6px rgba(15, 23, 30, 0.06);
+            --shadow-lg: 0 18px 40px -12px rgba(15, 23, 30, 0.18), 0 8px 20px -8px rgba(15, 23, 30, 0.12);
+
+            /* Geometry & layout */
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 18px;
+            --radius-pill: 999px;
+            --maxw: 760px;
+            --header-h: 64px;
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.5rem;
+            --space-6: 2rem;
+            --space-7: 3rem;
+
+            color-scheme: light;
+        }
+
+        .dark-mode {
+            /* Surfaces & backgrounds — sophisticated navy/charcoal */
+            --bg: #0e141b;
+            --bg-secondary: #161d26;
+            --surface: #1b232c;
+            --surface-elevated: #212b35;
+            --surface-muted: #161d26;
+            --card: #1b232c;
+
+            /* Lines */
+            --border: #36434f;
+            --divider: #2a343d;
+
+            /* Text */
+            --text: #e9eef4;
+            --text-secondary: #aeb9c6;
+            --text-muted: #8a98a7;
+
+            /* Brand & accents — same hue, lifted for dark ground */
+            --brand: #5b9dff;
+            --brand-hover: #7db4ff;
+            --brand-solid: #2f6fe0;
+            --accent: #34c3c0;
+
+            /* Interactive */
+            --link: #5b9dff;
+            --link-hover: #7db4ff;
+            --button-bg: #2f6fe0;
+            --button-bg-hover: #3f7ef0;
+            --button-fg: #ffffff;
+            --focus: #7db4ff;
+            --focus-ring: rgba(125, 180, 255, 0.45);
+
+            /* Status */
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --error: #f87171;
+
+            /* Elevation — black-based on dark */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.60), 0 8px 20px -8px rgba(0, 0, 0, 0.50);
+
+            color-scheme: dark;
+        }
+
+        /* ===================================================================
+           RESET & BASE
+           =================================================================== */
         *,
         *::before,
         *::after {
@@ -81,393 +204,25 @@
             box-sizing: border-box;
         }
 
-        html,
-        body {
-            height: 100%;
-        }
-
-        main {
-            width: min(100%, 720px);
-        }
-
-        /* THEME COLORS */
-        :root {
-            --accent: #007aff;
-            --bg-light: linear-gradient(180deg, #fdfdfd 0%, #f2f4f8 100%);
-            --text-light: #1b1b1b;
-            --muted-light: #6b7280;
-
-            --bg-dark: linear-gradient(180deg, #0c0d0f 0%, #1a1c1f 100%);
-            --text-dark: #e5e7eb;
-            --muted-dark: #9ca3af;
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
-            font-family: "Inter", "Segoe UI", Roboto, sans-serif;
-            background: var(--bg-light);
-            color: var(--text-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            padding: 2rem;
-            transition: background 0.4s, color 0.4s;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
             overflow-x: hidden;
         }
 
-        /* --- DARK MODE --- */
-        body.dark-mode {
-            background: var(--bg-dark);
-            color: var(--text-dark);
-        }
-
-        /* ----------------- */
-
-        /* CARD */
-        .card {
-            position: relative;
-            /* Added for toggle positioning */
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-            padding: 2.5rem 3rem;
-            text-align: center;
-            animation: fadeIn 0.8s ease;
-            width: 100%;
-            max-width: 420px;
-        }
-
-        body.dark-mode .card {
-            background: rgba(35, 35, 37, 0.85);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .logo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 3px solid rgba(255, 255, 255, 0.9);
-            margin-bottom: 1.5rem;
-            object-fit: cover;
-            transition: transform 0.3s ease, filter 0.4s ease;
-            /* Added filter transition */
-            filter: invert(1);
-            /* Invert logo in light mode */
-        }
-
-        body.dark-mode .logo {
-            filter: invert(0);
-            /* Remove invert in dark mode */
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
-
-        h1 {
-            font-size: 1.9rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-
-        .tagline {
-            font-size: 1rem;
-            color: var(--muted-light);
-            margin-bottom: 2.5rem;
-        }
-
-        body.dark-mode .tagline {
-            color: var(--muted-dark);
-        }
-
-        /* SOCIAL BUTTONS */
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
-
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.05);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .social-btn svg {
-            width: 26px;
-            height: 26px;
-            fill: var(--text-light);
-            transition: fill 0.3s ease;
-        }
-
-        .social-btn:hover {
-            transform: translateY(-3px);
-            background: var(--accent);
-        }
-
-        .social-btn:hover svg {
-            fill: #fff;
-        }
-
-        .social-btn:focus-visible,
-        #theme-toggle:focus-visible,
-        .modal-close:focus-visible,
-        .sepidar-link:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 3px;
-        }
-
-        body.dark-mode .social-btn {
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        body.dark-mode .social-btn svg {
-            fill: var(--text-dark);
-        }
-
-        /* MODAL */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(5px);
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            overflow-y: auto;
-            padding: 1rem;
-        }
-
-        .modal-content {
-            background: #fff;
-            border-radius: 20px;
-            padding: 2rem 2.5rem;
-            max-width: 500px;
-            width: 90%;
-            color: #222;
-            position: relative;
-            max-height: calc(100vh - 2rem);
-            overflow-y: auto;
-        }
-
-        body.dark-mode .modal-content {
-            background: #2a2c2e;
-            color: #eee;
-        }
-
-        .modal-close {
-            position: absolute;
-            left: 20px;
-            top: 15px;
-            background: none;
-            border: none;
-            font-size: 1.8rem;
-            color: #aaa;
-            cursor: pointer;
-        }
-
-        .modal-close:hover {
-            color: #000;
-        }
-
-        .sepidar-links {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .sepidar-link {
-            display: flex;
-            justify-content: space-between;
-            background: rgba(0, 0, 0, 0.05);
-            padding: 1rem 1.5rem;
-            border-radius: 12px;
-            color: #333;
-            text-decoration: none;
-            transition: 0.3s;
-            font: inherit;
-            border: none;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        /* --- NEW: Dark mode fix for modal links --- */
-        body.dark-mode .sepidar-link {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--muted-dark);
-        }
-
-        /* ------------------------------------------ */
-
-        .sepidar-link:hover {
-            background: var(--accent);
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .profile-content {
-            width: 100%;
-            max-width: 720px;
-            margin-top: 1.5rem;
-            padding: 1.5rem;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.7);
-            color: var(--text-light);
-            text-align: left;
-        }
-
-        .profile-content h2 {
-            font-size: 1.2rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .profile-content p {
-            color: var(--muted-light);
-            line-height: 1.7;
-        }
-
-        .profile-content .content-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-            margin-top: 1.25rem;
-        }
-
-        .profile-content .content-card {
-            padding: 1rem;
-            border-radius: 12px;
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        .profile-content .content-card h3 {
-            font-size: 1rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .profile-content a {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        body.dark-mode .profile-content {
-            background: rgba(35, 35, 37, 0.85);
-            color: var(--text-dark);
-        }
-
-        body.dark-mode .profile-content p {
-            color: var(--muted-dark);
-        }
-
-        body.dark-mode .profile-content .content-card {
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        footer {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            color: var(--muted-light);
-        }
-
-        body.dark-mode footer {
-            color: var(--muted-dark);
-        }
-
-        /* --- THEME TOGGLE BUTTON --- */
-        #theme-toggle {
-            position: absolute;
-            /* Changed from fixed */
-            top: 1rem;
-            /* Positioned inside card */
-            right: 1rem;
-            /* Positioned inside card */
-            background: rgba(0, 0, 0, 0.05);
-            /* Matched social button */
-            border: none;
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            backdrop-filter: blur(5px);
-            z-index: 10;
-            /* Lowered z-index */
-            transition: background 0.3s;
-            padding: 0;
-        }
-
-        body.dark-mode #theme-toggle {
-            background: rgba(255, 255, 255, 0.08);
-            /* Matched social button */
-        }
-
-        /* --- MODIFIED: Base style for both icons --- */
-        #theme-toggle svg {
-            position: absolute;
-            width: 22px;
-            /* Adjusted for outline icon */
-            height: 22px;
-            /* Adjusted for outline icon */
-            stroke: var(--text-light);
-            /* CHANGED from fill to stroke */
-            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
-            opacity: 0;
-            transform: scale(0.8);
-            transition: opacity 0.4s ease, transform 0.3s ease, stroke 0.4s ease;
-            /* CHANGED from fill */
-        }
-
-        /* Show only the sun icon by default (light mode) */
-        body:not(.dark-mode) #theme-toggle .sun-icon {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* --- MODIFIED: Show moon icon in dark mode --- */
-        body.dark-mode #theme-toggle .moon-icon {
-            opacity: 1;
-            transform: scale(1);
-            stroke: var(--text-dark);
-            /* CHANGED from fill to stroke */
-            filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.2));
-        }
-
-        /* Hover animation */
-        #theme-toggle:hover svg {
-            transform: scale(1.1);
-        }
-
-        @media (max-width: 520px) {
-            body {
-                padding: 1rem;
-            }
-
-            .card {
-                padding: 3.5rem 1.25rem 2rem;
-            }
-
-            .profile-content {
-                padding: 1.25rem;
-            }
-
-            .profile-content .content-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
+        /* Respect reduced motion globally */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -479,10 +234,424 @@
             }
         }
 
+        a {
+            color: var(--link);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ===================================================================
+           HEADER
+           =================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            background: color-mix(in srgb, var(--surface) 86%, transparent);
+            -webkit-backdrop-filter: saturate(140%) blur(12px);
+            backdrop-filter: saturate(140%) blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            width: min(100%, var(--maxw));
+            margin: 0 auto;
+            padding: 0 var(--space-5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-4);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            color: var(--text);
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            flex: none;
+            border-radius: 9px;
+        }
+
+        .brand-name {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        /* ===================================================================
+           LAYOUT
+           =================================================================== */
+        main {
+            width: min(100%, var(--maxw));
+            margin: 0 auto;
+            padding: var(--space-7) var(--space-5) var(--space-6);
+            flex: 1 0 auto;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--divider);
+            border: 0;
+            margin: var(--space-6) 0;
+        }
+
+        /* ===================================================================
+           HERO CARD
+           =================================================================== */
+        .hero {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-7) var(--space-6);
+            text-align: center;
+            animation: fadeIn 0.7s ease both;
+        }
+
+        .hero-mark {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto var(--space-5);
+            border-radius: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-2);
+        }
+
+        .tagline {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: var(--space-6);
+        }
+
+        /* ===================================================================
+           SOCIAL / ACTION BUTTONS
+           =================================================================== */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-pill);
+            background: var(--surface-muted);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            text-decoration: none;
+            cursor: pointer;
+            font: inherit;
+            transition: background-color 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .icon-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .icon-btn:hover {
+            background: var(--brand-solid);
+            border-color: var(--brand-solid);
+            color: var(--button-fg);
+            transform: translateY(-2px);
+        }
+
+        .icon-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===================================================================
+           THEME TOGGLE
+           =================================================================== */
+        #theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-pill);
+            background: var(--surface-muted);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            padding: 0;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        #theme-toggle:hover {
+            color: var(--brand);
+            border-color: var(--brand);
+        }
+
+        #theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Sun shows in light mode, moon in dark mode */
+        .moon-icon {
+            display: none;
+        }
+
+        .dark-mode .sun-icon {
+            display: none;
+        }
+
+        .dark-mode .moon-icon {
+            display: block;
+        }
+
+        /* ===================================================================
+           PROFILE / CONTENT SECTION
+           =================================================================== */
+        .profile-content {
+            margin-top: var(--space-6);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--space-2);
+        }
+
+        .profile-content > p {
+            color: var(--text-secondary);
+            max-width: 60ch;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-5);
+            margin-top: var(--space-6);
+        }
+
+        .content-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: var(--space-5);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .content-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+        }
+
+        .content-card p {
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: var(--space-3);
+        }
+
+        .content-card a.text-link {
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        /* Primary text button (opens a modal) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font: inherit;
+            font-weight: 600;
+            padding: 0.6rem 1.1rem;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--button-bg);
+            color: var(--button-fg);
+        }
+
+        .btn-primary:hover {
+            background: var(--button-bg-hover);
+            color: var(--button-fg);
+        }
+
+        /* ===================================================================
+           FOOTER
+           =================================================================== */
+        .site-footer {
+            border-top: 1px solid var(--divider);
+            padding: var(--space-5);
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            flex: none;
+        }
+
+        /* ===================================================================
+           MODAL
+           =================================================================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            background: rgba(8, 12, 16, 0.62);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--surface-elevated);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--space-6);
+            width: 100%;
+            max-width: 520px;
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: var(--space-3);
+            right: var(--space-3);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+            background: var(--surface-muted);
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--brand-solid);
+            border-color: var(--brand-solid);
+            color: var(--button-fg);
+        }
+
+        .modal-content h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            padding-right: var(--space-5);
+        }
+
+        .modal-content > p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-5);
+        }
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--surface-muted);
+            color: var(--text);
+            text-decoration: none;
+            font: inherit;
+            text-align: left;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .resource-link strong {
+            font-weight: 600;
+        }
+
+        .resource-link .resource-cta {
+            color: var(--link);
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex: none;
+        }
+
+        .resource-link:hover {
+            background: var(--brand-solid);
+            border-color: var(--brand-solid);
+            color: var(--button-fg);
+            transform: translateY(-2px);
+        }
+
+        .resource-link:hover .resource-cta {
+            color: var(--button-fg);
+        }
+
+        /* ===================================================================
+           ANIMATION
+           =================================================================== */
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(15px);
+                transform: translateY(12px);
             }
 
             to {
@@ -490,17 +659,80 @@
                 transform: translateY(0);
             }
         }
+
+        /* ===================================================================
+           RESPONSIVE
+           =================================================================== */
+        @media (max-width: 640px) {
+            main {
+                padding: var(--space-5) var(--space-4) var(--space-5);
+            }
+
+            .hero {
+                padding: var(--space-6) var(--space-4);
+            }
+
+            .hero-mark {
+                width: 80px;
+                height: 80px;
+                border-radius: 18px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-inner {
+                padding: 0 var(--space-4);
+            }
+
+            .brand-name {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .icon-btn {
+                width: 44px;
+                height: 44px;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+        }
     </style>
 </head>
 
 <body>
+    <!-- No-flash theme bootstrap: applied before first paint to avoid
+         incorrect initial rendering / theme flicker. Reuses the existing
+         body.dark-mode architecture and localStorage persistence. -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (e) {
+                /* localStorage may be unavailable; fall back to system preference */
+                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.body.classList.add('dark-mode');
+                }
+            }
+        })();
+    </script>
 
-    <main>
-        <div class="card">
-            <button id="theme-toggle" aria-label="Toggle light/dark mode">
-                <!-- --- NEW: Minimal Sun Icon --- -->
-                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/" aria-label="Behnam Pourjanali — home">
+                <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">
+                <span class="brand-name">Behnam Pourjanali</span>
+            </a>
+            <button id="theme-toggle" type="button" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
                     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -511,59 +743,59 @@
                     <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
                     <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                 </svg>
-                <!-- --- NEW: Minimal Moon Icon --- -->
-                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
+        </div>
+    </header>
 
-            <img src="images/logo.png" alt="Behnam Pourjanali" width="1417" height="1417" class="logo" fetchpriority="high" decoding="async">
-            <h1>Behnam Pourjanali</h1>
-            <p class="tagline">Network & Security Researcher · Software Engineer</p>
+    <main>
+        <section class="hero" aria-labelledby="hero-heading">
+            <img class="hero-mark" src="assets/logo-mark.svg" width="96" height="96" alt="Behnam Pourjanali" fetchpriority="high" decoding="async">
+            <h1 id="hero-heading">Behnam Pourjanali</h1>
+            <p class="tagline">Network &amp; Security Researcher · Software Engineer</p>
             <div class="social-links">
-                <a href="https://github.com/pourjanali" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24">
-                        <path
-                            d="M12 .3c-6.63 0-12 5.37-12 12 0 5.3 3.44 9.8 8.2 11.38.6.11.8-.26.8-.58 0-.29-.01-1.04-.02-2.04-3.34.72-4.04-1.61-4.04-1.61-.88-1.12-2.14-1.42-2.14-1.42-1.08-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.49.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.46-2.38 1.23-3.22-.13-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a10.7 10.7 0 0 1 3-.41c1.02 0 2.05.14 3.01.4 2.28-1.55 3.28-1.23 3.28-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.36.82 1.09.82 2.22 0 1.61-.02 2.9-.02 3.29 0 .32.22.69.83.57C20.56 22.1 24 17.6 24 12.3c0-6.63-5.37-12-12-12z" />
+                <a href="https://github.com/pourjanali" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 .3c-6.63 0-12 5.37-12 12 0 5.3 3.44 9.8 8.2 11.38.6.11.8-.26.8-.58 0-.29-.01-1.04-.02-2.04-3.34.72-4.04-1.61-4.04-1.61-.88-1.12-2.14-1.42-2.14-1.42-1.08-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.49.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.46-2.38 1.23-3.22-.13-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a10.7 10.7 0 0 1 3-.41c1.02 0 2.05.14 3.01.4 2.28-1.55 3.28-1.23 3.28-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.36.82 1.09.82 2.22 0 1.61-.02 2.9-.02 3.29 0 .32.22.69.83.57C20.56 22.1 24 17.6 24 12.3c0-6.63-5.37-12-12-12z" />
                     </svg>
                 </a>
-                <a href="https://www.linkedin.com/in/behnam-pourjanali/" target="_blank" rel="noopener noreferrer" class="social-btn"
-                    aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24">
-                        <path
-                            d="M22.23 0H1.77A1.76 1.76 0 0 0 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.97 0 1.77-.77 1.77-1.73V1.73A1.76 1.76 0 0 0 22.23 0zM7.06 20.45H3.54V9h3.52v11.45zM5.3 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28z" />
+                <a href="https://www.linkedin.com/in/behnam-pourjanali/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22.23 0H1.77A1.76 1.76 0 0 0 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.97 0 1.77-.77 1.77-1.73V1.73A1.76 1.76 0 0 0 22.23 0zM7.06 20.45H3.54V9h3.52v11.45zM5.3 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28z" />
                     </svg>
                 </a>
-                <button type="button" id="open-sepidar-modal" class="social-btn" aria-label="Open Sepidar SDKs and documentation" aria-haspopup="dialog" aria-controls="sepidar-modal">
-                    <svg viewBox="0 0 24 24">
-                        <path
-                            d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+                <button type="button" id="open-sepidar-modal" class="icon-btn" aria-label="Open Sepidar SDKs and documentation" aria-haspopup="dialog" aria-controls="sepidar-modal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
                     </svg>
                 </button>
-                <button type="button" id="open-products-modal" class="social-btn" aria-label="Open products" aria-haspopup="dialog" aria-controls="products-modal">
-                    <svg viewBox="0 0 24 24">
+                <button type="button" id="open-products-modal" class="icon-btn" aria-label="Open products" aria-haspopup="dialog" aria-controls="products-modal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                     </svg>
                 </button>
             </div>
-        </div>
+        </section>
+
+        <hr class="divider">
 
         <section class="profile-content" aria-labelledby="about-heading">
-            <h2 id="about-heading">Network &amp; Security Researcher · Software Engineer</h2>
+            <h2 id="about-heading" class="section-title">Network &amp; Security Researcher · Software Engineer</h2>
             <p>Behnam Pourjanali’s personal site for selected open-source SDKs, API documentation, developer tools, and software projects.</p>
             <div class="content-grid">
                 <article class="content-card">
                     <h3>Sepidar SDKs and API documentation</h3>
                     <p>Explore the available SDKs and API documentation for Sepidar-related projects.</p>
-                    <p><a href="https://pourjanali.github.io/sepidar-api-docs/" target="_blank" rel="noopener noreferrer">Sepidar API documentation</a></p>
-                    <p><button type="button" class="sepidar-link" data-open-modal="sepidar-modal" aria-haspopup="dialog" aria-controls="sepidar-modal">View Sepidar resources</button></p>
+                    <p><a href="https://pourjanali.github.io/sepidar-api-docs/" target="_blank" rel="noopener noreferrer" class="text-link">Sepidar API documentation</a></p>
+                    <p><button type="button" class="btn btn-primary" data-open-modal="sepidar-modal" aria-haspopup="dialog" aria-controls="sepidar-modal">View Sepidar resources</button></p>
                 </article>
                 <article class="content-card">
                     <h3>Selected software projects</h3>
                     <p>Browse selected software tools and applications published by Behnam Pourjanali.</p>
-                    <p><a href="https://timemetro.ir/" target="_blank" rel="noopener noreferrer">Visit the TimeMetro website</a></p>
-                    <p><button type="button" class="sepidar-link" data-open-modal="products-modal" aria-haspopup="dialog" aria-controls="products-modal">View software projects</button></p>
+                    <p><a href="https://timemetro.ir/" target="_blank" rel="noopener noreferrer" class="text-link">Visit the TimeMetro website</a></p>
+                    <p><button type="button" class="btn btn-primary" data-open-modal="products-modal" aria-haspopup="dialog" aria-controls="products-modal">View software projects</button></p>
                 </article>
             </div>
         </section>
@@ -573,21 +805,14 @@
                 <button type="button" id="close-sepidar-modal" class="modal-close" aria-label="بستن پنجره">&times;</button>
                 <h2 id="sepidar-modal-title">پروژه‌های وب سرویس سپیدار</h2>
                 <p>لیست SDKها و مستندات</p>
-                <div class="sepidar-links">
-                    <a href="https://pourjanali.github.io/dasht-api-docs/" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>مستندات دشت API</strong><span>مشاهده</span></a>
-                    <a href="https://pourjanali.github.io/sepidar-api-docs/" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>مستندات سپیدار API</strong><span>مشاهده</span></a>
-                    <a href="https://github.com/pourjanali/sepidar-php-sdk" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>PHP SDK</strong><span>GitHub</span></a>
-                    <a href="https://github.com/pourjanali/sepidar-python-sdk" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>Python SDK</strong><span>GitHub</span></a>
-                    <a href="https://github.com/pourjanali/sepidar-laravel" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>Laravel Package</strong><span>GitHub</span></a>
-                    <a href="https://github.com/pourjanali/SepidarAPITester/releases/download/v1.0.0/SepidarAPITester.rar" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>Sepidar API Tester Application</strong><span>Download</span></a> 
-                    <a href="https://github.com/pourjanali/SepidarAPITester" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>Sepidar API Tester Project</strong><span>GitHub</span></a>    
+                <div class="resource-list">
+                    <a href="https://pourjanali.github.io/dasht-api-docs/" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>مستندات دشت API</strong><span class="resource-cta">مشاهده</span></a>
+                    <a href="https://pourjanali.github.io/sepidar-api-docs/" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>مستندات سپیدار API</strong><span class="resource-cta">مشاهده</span></a>
+                    <a href="https://github.com/pourjanali/sepidar-php-sdk" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>PHP SDK</strong><span class="resource-cta">GitHub</span></a>
+                    <a href="https://github.com/pourjanali/sepidar-python-sdk" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>Python SDK</strong><span class="resource-cta">GitHub</span></a>
+                    <a href="https://github.com/pourjanali/sepidar-laravel" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>Laravel Package</strong><span class="resource-cta">GitHub</span></a>
+                    <a href="https://github.com/pourjanali/SepidarAPITester/releases/download/v1.0.0/SepidarAPITester.rar" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>Sepidar API Tester Application</strong><span class="resource-cta">Download</span></a>
+                    <a href="https://github.com/pourjanali/SepidarAPITester" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>Sepidar API Tester Project</strong><span class="resource-cta">GitHub</span></a>
                 </div>
             </div>
         </div>
@@ -597,72 +822,56 @@
                 <button type="button" id="close-products-modal" class="modal-close" aria-label="Close products dialog">&times;</button>
                 <h2 id="products-modal-title">My Products</h2>
                 <p>Software tools and applications I've built</p>
-                <div class="sepidar-links">
-                    <a href="https://github.com/pourjanali/TimeMetro" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>TimeMetro - Tabriz Metro Passenger
-                            App</strong><span>GitHub</span></a>
-                    <a href="https://timemetro.ir/" target="_blank" rel="noopener noreferrer" class="sepidar-link"><strong>TimeMetro
-                            Website</strong><span>Visit</span></a>
-                    <a href="https://github.com/pourjanali/IVR-Audio-Generator" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>IVR Audio Generator</strong><span>GitHub</span></a>
-                    <a href="https://github.com/pourjanali/Anydesk-Reset-Tool" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>Anydesk Reset Tool</strong><span>GitHub</span></a>
-                    <a href="https://github.com/pourjanali/Printer-Management" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>Win10 Printer Management</strong><span>GitHub</span></a>
-                    <a href="https://pourjanali.github.io/NetPrint/" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>NetPrint - Your IP & Location Info</strong><span>Visit</span></a>
-                    <a href="https://pourjanali.github.io/software-requirements-hub/" target="_blank" rel="noopener noreferrer"
-                        class="sepidar-link"><strong>Software Requirements Hub</strong><span>Visit</span></a>
+                <div class="resource-list">
+                    <a href="https://github.com/pourjanali/TimeMetro" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>TimeMetro - Tabriz Metro Passenger App</strong><span class="resource-cta">GitHub</span></a>
+                    <a href="https://timemetro.ir/" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>TimeMetro Website</strong><span class="resource-cta">Visit</span></a>
+                    <a href="https://github.com/pourjanali/IVR-Audio-Generator" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>IVR Audio Generator</strong><span class="resource-cta">GitHub</span></a>
+                    <a href="https://github.com/pourjanali/Anydesk-Reset-Tool" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>Anydesk Reset Tool</strong><span class="resource-cta">GitHub</span></a>
+                    <a href="https://github.com/pourjanali/Printer-Management" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>Win10 Printer Management</strong><span class="resource-cta">GitHub</span></a>
+                    <a href="https://pourjanali.github.io/NetPrint/" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>NetPrint - Your IP & Location Info</strong><span class="resource-cta">Visit</span></a>
+                    <a href="https://pourjanali.github.io/software-requirements-hub/" target="_blank" rel="noopener noreferrer" class="resource-link"><strong>Software Requirements Hub</strong><span class="resource-cta">Visit</span></a>
                 </div>
             </div>
         </div>
 
-        <footer>© <span id="year"></span> Behnam Pourjanali</footer>
+        <footer class="site-footer">© <span id="year"></span> Behnam Pourjanali</footer>
     </main>
 
     <script>
-        // --- NEW Theme Toggle Logic ---
+        // --- Theme toggle (persisted, respects system preference) ---
         (function () {
-            const toggle = document.getElementById('theme-toggle');
+            var toggle = document.getElementById('theme-toggle');
             if (!toggle) return;
-            const body = document.body;
+            var body = document.body;
+            var mq = window.matchMedia('(prefers-color-scheme: dark)');
 
             function setTheme(isDark) {
-                if (isDark) {
-                    body.classList.add('dark-mode');
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    body.classList.remove('dark-mode');
-                    localStorage.setItem('theme', 'light');
-                }
+                body.classList.toggle('dark-mode', isDark);
+                try {
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                } catch (e) { /* persistence optional */ }
             }
 
-            toggle.addEventListener('click', () => {
+            toggle.addEventListener('click', function () {
                 setTheme(!body.classList.contains('dark-mode'));
             });
 
-            // Set initial theme on load
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-            if (savedTheme === 'dark') {
-                setTheme(true);
-            } else if (savedTheme === 'light') {
-                setTheme(false);
-            } else {
-                // If no save, use system preference
-                setTheme(prefersDark);
-            }
+            // React to OS preference changes only when the user has not
+            // made an explicit choice.
+            var listener = function (e) {
+                var saved = null;
+                try { saved = localStorage.getItem('theme'); } catch (err) {}
+                if (!saved) setTheme(e.matches);
+            };
+            if (mq.addEventListener) mq.addEventListener('change', listener);
+            else if (mq.addListener) mq.addListener(listener);
         })();
-        // --- End of Theme Logic ---
 
-
-        // --- Existing Modal & Year Logic ---
+        // --- Modal & year logic (preserved) ---
         document.getElementById("year").textContent = new Date().getFullYear();
 
-        // Accessible modal controls
-        let activeModal = null;
-        let activeTrigger = null;
+        var activeModal = null;
+        var activeTrigger = null;
 
         function openModal(modal, trigger) {
             if (!modal) return;
@@ -671,7 +880,7 @@
             modal.hidden = false;
             modal.setAttribute('aria-hidden', 'false');
             modal.style.display = 'flex';
-            const closeButton = modal.querySelector('.modal-close');
+            var closeButton = modal.querySelector('.modal-close');
             if (closeButton) closeButton.focus();
         }
 
@@ -687,22 +896,22 @@
             }
         }
 
-        document.querySelectorAll('[aria-haspopup="dialog"]').forEach(trigger => {
-            trigger.addEventListener('click', () => {
-                const modalId = trigger.dataset.openModal || trigger.getAttribute('aria-controls');
+        document.querySelectorAll('[aria-haspopup="dialog"]').forEach(function (trigger) {
+            trigger.addEventListener('click', function () {
+                var modalId = trigger.dataset.openModal || trigger.getAttribute('aria-controls');
                 openModal(document.getElementById(modalId), trigger);
             });
         });
 
-        document.querySelectorAll('.modal-overlay').forEach(modal => {
-            const closeButton = modal.querySelector('.modal-close');
-            if (closeButton) closeButton.addEventListener('click', () => closeModal(modal));
-            modal.addEventListener('click', event => {
+        document.querySelectorAll('.modal-overlay').forEach(function (modal) {
+            var closeButton = modal.querySelector('.modal-close');
+            if (closeButton) closeButton.addEventListener('click', function () { closeModal(modal); });
+            modal.addEventListener('click', function (event) {
                 if (event.target === modal) closeModal(modal);
             });
         });
 
-        document.addEventListener('keydown', event => {
+        document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && activeModal) closeModal(activeModal);
         });
     </script>
