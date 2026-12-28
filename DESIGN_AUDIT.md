@@ -147,36 +147,38 @@ rings, icons) meets ≥3:1.
 - `404.html` — aligned to the design system + new favicon.
 
 **Created**
-- `assets/logo.svg` — monochrome glyph (icon-only / monochrome variant, `currentColor`).
-- `assets/logo-mark.svg` — brand-blue badge with white monogram (primary displayed logo).
-- `assets/favicon.svg` — SVG favicon (theme-aware, scalable).
-- `assets/favicon-16.png`, `favicon-32.png`, `favicon-48.png` — PNG favicons.
-- `assets/apple-touch-icon-180.png` — Apple Touch Icon.
-- `assets/android-chrome-192.png`, `android-chrome-512.png` — Web App icons.
-- `assets/icon-192.png`, `icon-512.png` — manifest icons.
-- `assets/og-image.png` — 1200×630 social card image (solid background).
+- `assets/favicon.svg` — SVG favicon (original glyph, black for browser-tab legibility).
+- `assets/favicon-16.png`, `favicon-32.png`, `favicon-48.png` — PNG favicons (original glyph, black).
+- `assets/apple-touch-icon-180.png` — Apple Touch Icon (original glyph, black).
+- `assets/android-chrome-192.png`, `android-chrome-512.png` — Web App icons (original glyph, black).
+- `assets/icon-192.png`, `icon-512.png` — manifest icons (original glyph, black).
+- `assets/og-image.png` — 1200×630 social card image (solid background, original logo).
 - `site.webmanifest` — Web App Manifest.
 - `DESIGN_AUDIT.md` — this report.
 
 **Preserved (unchanged, still referenced where appropriate)**
-- `images/logo.png` (original raster, retained), `robots.txt`, `sitemap.xml`,
-  `README.md`, `Old_docs/`, `tools/seo-check.ps1`, `LICENSE`.
+- `images/logo.png` — **original logo, reinstated as the site logo** (white glyph
+  on transparent; `filter: invert()` renders it black in light mode, white in
+  dark mode — exactly as originally).
+- `robots.txt`, `sitemap.xml`, `README.md`, `Old_docs/`, `tools/seo-check.ps1`, `LICENSE`.
 
 ---
 
 ## 5. Logo & Favicon Assets
 
-- **Logo:** the existing white monogram glyph was auto-vectorized (contour
-  trace + Douglas–Peucker simplification) into 19 clean SVG paths — identity
-  preserved, not replaced. Delivered as:
-  - `logo-mark.svg` — primary logo (brand-blue rounded badge + white glyph).
-  - `logo.svg` — monochrome glyph using `currentColor` (icon-only variant).
-- **Favicon:** same badge symbol across all variants. The glyph is tuned to
-  remain legible at 16×16 (larger glyph fraction at small sizes). SVG favicon
-  is declared first for theme-aware, resolution-independent rendering; PNG
-  fallbacks cover legacy browsers. No stretching, no duplicate declarations.
-- **OG image:** new solid-background card so the brand renders correctly on
-  social platforms.
+- **Logo (reverted to the user's original on request):** the site logo is the
+  original `images/logo.png` — a white monogram glyph on a transparent
+  background, displayed in its original circular form with a white border ring
+  and `filter: invert()` so it renders **black in light mode** and **white in
+  dark mode**. The existing brand identity was preserved exactly; no vector
+  re-brand was imposed.
+- **Favicon:** the **same original logo glyph**, rendered solid **black** so it
+  is recognizable and high-contrast in browser tabs and on light backgrounds.
+  Generated at every required size (SVG + 16/32/48 PNG, Apple Touch 180,
+  web-app 192/512). The glyph shape is identical to the site logo; no stretching,
+  no duplicate declarations.
+- **OG image:** solid-background social card using the original logo glyph so
+  the brand renders correctly on social platforms.
 
 ---
 
