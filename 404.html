@@ -76,7 +76,17 @@
             width: 72px;
             height: 72px;
             margin: 0 auto 1.5rem;
-            border-radius: 16px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            object-fit: cover;
+            filter: invert(1);
+            transition: filter 0.4s ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .mark {
+                filter: invert(0);
+            }
         }
 
         h1 {
@@ -119,7 +129,7 @@
 </head>
 <body>
     <main>
-        <img class="mark" src="assets/logo-mark.svg" width="72" height="72" alt="Behnam Pourjanali">
+        <img class="mark" src="images/logo.png" width="72" height="72" alt="Behnam Pourjanali">
         <h1>Page not found</h1>
         <p>The requested page does not exist. Return to Behnam Pourjanali’s personal site.</p>
         <a class="btn" href="/">Back to the homepage</a>

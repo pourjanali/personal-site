@@ -289,11 +289,21 @@
             color: var(--text);
         }
 
+        /* Logo — original identity preserved: white glyph on transparent,
+           inverted per theme (black on light, white on dark). */
         .brand-mark {
             width: 34px;
             height: 34px;
             flex: none;
-            border-radius: 9px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            object-fit: cover;
+            filter: invert(1);
+            transition: filter 0.4s ease;
+        }
+
+        body.dark-mode .brand-mark {
+            filter: invert(0);
         }
 
         .brand-name {
@@ -332,11 +342,24 @@
             animation: fadeIn 0.7s ease both;
         }
 
+        /* Hero logo — original circular presentation, inverted per theme */
         .hero-mark {
-            width: 96px;
-            height: 96px;
+            width: 120px;
+            height: 120px;
             margin: 0 auto var(--space-5);
-            border-radius: 22px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            object-fit: cover;
+            filter: invert(1);
+            transition: transform 0.3s ease, filter 0.4s ease;
+        }
+
+        body.dark-mode .hero-mark {
+            filter: invert(0);
+        }
+
+        .hero-mark:hover {
+            transform: scale(1.05);
         }
 
         .hero h1 {
@@ -673,9 +696,8 @@
             }
 
             .hero-mark {
-                width: 80px;
-                height: 80px;
-                border-radius: 18px;
+                width: 96px;
+                height: 96px;
             }
 
             .content-grid {
@@ -728,7 +750,7 @@
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="/" aria-label="Behnam Pourjanali — home">
-                <img class="brand-mark" src="assets/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">
+                <img class="brand-mark" src="images/logo.png" width="34" height="34" alt="" aria-hidden="true">
                 <span class="brand-name">Behnam Pourjanali</span>
             </a>
             <button id="theme-toggle" type="button" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
@@ -752,7 +774,7 @@
 
     <main>
         <section class="hero" aria-labelledby="hero-heading">
-            <img class="hero-mark" src="assets/logo-mark.svg" width="96" height="96" alt="Behnam Pourjanali" fetchpriority="high" decoding="async">
+            <img class="hero-mark" src="images/logo.png" width="120" height="120" alt="Behnam Pourjanali" fetchpriority="high" decoding="async">
             <h1 id="hero-heading">Behnam Pourjanali</h1>
             <p class="tagline">Network &amp; Security Researcher · Software Engineer</p>
             <div class="social-links">
